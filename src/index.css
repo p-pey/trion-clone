@@ -1,0 +1,195 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+@import url('https://api.fontshare.com/v2/css?f[]=clash-display@400,500,600,700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 240 6% 4%;
+    --foreground: 220 14% 91%;
+    --card: 240 6% 6%;
+    --card-foreground: 220 14% 91%;
+    --popover: 240 6% 6%;
+    --popover-foreground: 220 14% 91%;
+    --primary: 184 100% 50%;
+    --primary-foreground: 240 6% 4%;
+    --secondary: 240 5% 12%;
+    --secondary-foreground: 220 14% 91%;
+    --muted: 240 5% 14%;
+    --muted-foreground: 220 9% 55%;
+    --accent: 184 100% 50%;
+    --accent-foreground: 240 6% 4%;
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 220 14% 91%;
+    --border: 240 5% 14%;
+    --input: 240 5% 14%;
+    --ring: 184 100% 50%;
+    --chart-1: 184 100% 50%;
+    --chart-2: 200 80% 55%;
+    --chart-3: 220 70% 60%;
+    --chart-4: 260 65% 65%;
+    --chart-5: 340 75% 60%;
+    --radius: 0.25rem;
+    --font-heading: 'Clash Display', ui-sans-serif, system-ui, sans-serif;
+    --font-body: 'Inter Tight', ui-sans-serif, system-ui, sans-serif;
+    --font-display: 'Clash Display', ui-sans-serif, system-ui, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: 240 6% 4%;
+    --foreground: 220 14% 91%;
+    --card: 240 6% 6%;
+    --card-foreground: 220 14% 91%;
+    --popover: 240 6% 6%;
+    --popover-foreground: 220 14% 91%;
+    --primary: 184 100% 50%;
+    --primary-foreground: 240 6% 4%;
+    --secondary: 240 5% 12%;
+    --secondary-foreground: 220 14% 91%;
+    --muted: 240 5% 14%;
+    --muted-foreground: 220 9% 55%;
+    --accent: 184 100% 50%;
+    --accent-foreground: 240 6% 4%;
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 220 14% 91%;
+    --border: 240 5% 14%;
+    --input: 240 5% 14%;
+    --ring: 184 100% 50%;
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    @apply bg-background text-foreground font-body;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background: hsl(var(--primary));
+    color: hsl(var(--primary-foreground));
+  }
+
+  h1, h2, h3, h4, h5 {
+    @apply font-heading;
+    letter-spacing: -0.02em;
+    line-height: 0.9;
+  }
+}
+
+@layer utilities {
+  /* hide native cursor on devices with fine pointer — custom cursor replaces it */
+  @media (pointer: fine) {
+    body {
+      cursor: none;
+    }
+    a, button, [data-cursor] {
+      cursor: none;
+    }
+  }
+
+  .font-display {
+    font-family: var(--font-display);
+  }
+
+  .font-mono {
+    font-family: var(--font-mono);
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  /* Reveal primitives — JS will animate these */
+  .reveal-init {
+    opacity: 0;
+    filter: blur(20px);
+    transform: translateY(60px);
+    will-change: opacity, filter, transform;
+  }
+
+  .reveal-char {
+    display: inline-block;
+    will-change: transform, opacity, filter;
+  }
+
+  .clip-init {
+    clip-path: inset(50% 50% 50% 50%);
+    will-change: clip-path, transform, filter;
+  }
+
+  /* noise / grain overlay */
+  .grain-overlay {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 60;
+    opacity: 0.04;
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 0px;
+    background: transparent;
+  }
+
+  .vignette {
+    background: radial-gradient(ellipse at center, transparent 40%, hsl(var(--background)) 100%);
+  }
+
+  .glass-panel {
+    background: hsl(240 6% 8% / 0.55);
+    backdrop-filter: blur(20px) saturate(140%);
+    -webkit-backdrop-filter: blur(20px) saturate(140%);
+    border: 1px solid hsl(0 0% 100% / 0.06);
+  }
+
+  .text-glow {
+    text-shadow: 0 0 40px hsl(var(--primary) / 0.25);
+  }
+
+  .edge-glow {
+    box-shadow: 0 0 0 1px hsl(var(--primary) / 0.2), 0 0 60px -10px hsl(var(--primary) / 0.3);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal-init {
+    opacity: 1 !important;
+    filter: none !important;
+    transform: none !important;
+  }
+  .clip-init {
+    clip-path: none !important;
+  }
+}
